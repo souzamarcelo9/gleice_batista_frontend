@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { LockKeyhole } from "lucide-react"
 import { Logo } from "./Icons"
 import { office } from "@/lib/content"
 
@@ -24,13 +25,19 @@ export default function Footer() {
           <a href={office.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-paper">Instagram {office.instagramHandle}</a>
           <a href={office.threads} target="_blank" rel="noopener noreferrer" className="hover:text-paper">Threads</a>
           <a href={`https://wa.me/${office.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-paper">WhatsApp {office.phoneDisplay}</a>
+          {office.linkedin && <a href={office.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-paper">LinkedIn</a>}
           {office.email && <a href={`mailto:${office.email}`} className="hover:text-paper">{office.email}</a>}
+          <Link
+            to="/admin"
+            className="mt-4 inline-flex items-center gap-2 self-start rounded-md border border-paper/25 px-4 py-2.5 font-medium text-paper transition-colors hover:border-teal hover:bg-paper/5"
+          >
+            <LockKeyhole className="size-4 text-teal" /> Área restrita
+          </Link>
         </div>
       </div>
       <div className="border-t border-paper/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs md:flex-row md:justify-between md:px-8">
           <p>© {new Date().getFullYear()} {office.name} Advocacia. Conteúdo informativo, em conformidade com o Provimento 205/2021 do CFOAB.</p>
-          <Link to="/admin" className="hover:text-paper">Área restrita</Link>
         </div>
       </div>
     </footer>

@@ -17,6 +17,7 @@ export const office = {
   instagram: "https://www.instagram.com/gleicebatistaadvogada/",
   instagramHandle: "@gleicebatistaadvogada",
   threads: "https://www.threads.com/@gleicebatistaadvogada",
+  linkedin: "https://www.linkedin.com/in/gleice-batista-75801067/",
   photo: "/gleice.jpg", // coloque a foto em client/public/gleice.jpg
 }
 
@@ -84,8 +85,8 @@ export const areas = [
     short: "Contratos",
     cta: "Quero que analisem meu contrato",
     trigger: "Vou assinar um contrato ou o combinado não foi cumprido",
-    summary:
-      "Ler um contrato antes de assinar custa muito menos do que resolver um problema depois. Analiso cláusulas, aponto riscos e atuo quando a outra parte não cumpre o que prometeu.",
+        summary:
+      "Por muitos anos analisei e controlei contratos de fornecedores e de locação dentro de empresas. Sei onde costumam estar as cláusulas que pesam no bolso. Ler um contrato antes de assinar custa muito menos do que resolver um problema depois.",
     services: [
       { title: "Análise de contratos", text: "Leitura técnica antes da assinatura: aluguel, compra e venda, prestação de serviço, financiamento." },
       { title: "Elaboração e revisão", text: "Contratos escritos sob medida para proteger você e deixar claras as obrigações de cada parte." },
@@ -110,18 +111,26 @@ export const principles = [
   { title: "Sem juridiquês", text: "Explico seus direitos com clareza, para você decidir com segurança." },
   { title: "Orientação antes do processo", text: "Nem todo atendimento vira processo. Indico o caminho mais simples que resolve." },
   { title: "Atendimento online", text: "Reuniões por vídeo e envio de documentos pelo WhatsApp, de onde você estiver." },
+  { title: "Experiência dentro de empresas", text: "Mais de 30 anos em departamento pessoal, finanças e contratos antes da advocacia." },
 ]
 
 export const about = {
   paragraphs: [
-    "Sou Gleice Batista, advogada trabalhista, do consumidor e previdenciária. Também analiso contratos para que ninguém assine o que não entendeu.",
-    "Tem dias que não são sobre leis. São sobre ouvir histórias e ver o quanto a falta de informação machuca: o trabalhador que pediu demissão sem saber o que perdia, a família que não sabia que podia pedir o BPC, a pessoa que pagou um empréstimo que nunca fez.",
-    "Por isso eu não vendo só serviço. Eu ofereço direção. É também por isso que publico dicas jurídicas toda semana no Instagram: informação de qualidade protege antes mesmo de qualquer processo.",
+    "Sou Gleice Batista, advogada trabalhista, do consumidor e previdenciária, com escritório próprio no Rio de Janeiro desde 2017. Também analiso contratos para que ninguém assine o que não entendeu.",
+    "Antes da advocacia, passei mais de 30 anos dentro de empresas: no departamento pessoal da Bolsa de Valores do Rio de Janeiro e na área financeira do Itaú Unibanco e da BRQ, cuidando de contas a pagar e a receber, compras e contratos. Conheço por dentro como uma empresa calcula uma rescisão, registra um pagamento e redige um contrato. Hoje uso essa experiência a favor de quem precisa defender os seus direitos.",
+    "Tem dias que não são sobre leis. São sobre ouvir histórias e ver o quanto a falta de informação machuca. Por isso eu não vendo só serviço. Eu ofereço direção, com um atendimento transparente e atencioso do primeiro contato ao fim do caso.",
   ],
   credentials: [
     "Inscrita na OAB/RJ 215.065", // [PREENCHER] incluir número
     "Graduação em Direito pela Universidade Cândido Mendes", // [PREENCHER]
     "Pós-graduação em Pós Graduação em Reengenharia de Empresa e Recursos Humanos", // [PREENCHER] remover se não houver
+  ],
+  timeline: [
+    { year: "1986", title: "Departamento Pessoal", place: "Bolsa de Valores do Rio de Janeiro", text: "Folha de pagamento, férias e rescisões vistas por dentro." },
+    { year: "1992", title: "Analista Financeira", place: "Itaú Unibanco", text: "Rotina financeira de uma grande instituição bancária." },
+    { year: "2001", title: "Analista Financeira", place: "BRQ", text: "17 anos em contas a pagar e a receber, compras e controle de contratos de fornecedores e de locação." },
+    { year: "2016", title: "Bacharel em Direito", place: "Universidade Candido Mendes", text: "A formação jurídica somada a décadas de experiência em empresas." },
+    { year: "2017", title: "Escritório próprio", place: "Rio de Janeiro", text: "Advocacia trabalhista, do consumidor e previdenciária, com atendimento direto." },
   ],
 }
 

@@ -1,10 +1,50 @@
 import { useState } from "react"
-import { BadgeCheck, Compass, MessagesSquare, MonitorSmartphone, UserRound } from "lucide-react"
+import { BadgeCheck, Building2, Compass, MonitorSmartphone, UserRound } from "lucide-react"
+import { motion } from "framer-motion"
 import { Reveal } from "./Reveal"
-import { InstagramIcon as Instagram } from "./Icons"
+import { InstagramIcon as Instagram, LinkedInIcon } from "./Icons"
 import { about, office, principles } from "@/lib/content"
 
-const icons = [UserRound, MessagesSquare, Compass, MonitorSmartphone]
+const icons = [UserRound, Building2, Compass, MonitorSmartphone]
+
+function Timeline() {
+  const items = about.timeline || []
+  if (!items.length) return null
+  return (
+    <div className="mx-auto mt-20 max-w-7xl px-5 md:mt-28 md:px-8">
+      <Reveal className="max-w-2xl">
+        <h3 className="text-3xl leading-tight md:text-4xl">Trajetória</h3>
+        <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
+          Mais de três décadas entre departamento pessoal, finanças e contratos, antes e durante a advocacia.
+        </p>
+      </Reveal>
+      <ol className="relative mt-12 grid gap-10 md:grid-cols-5 md:gap-6">
+        {/* linha que se desenha ao entrar na tela */}
+        <motion.span
+          aria-hidden="true"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute top-[0.6rem] right-0 left-0 hidden h-px origin-left bg-teal/60 md:block"
+        />
+        <span aria-hidden="true" className="absolute top-2 bottom-2 left-[0.55rem] w-px bg-teal/40 md:hidden" />
+        {items.map((t, i) => (
+          <Reveal as="li" key={t.year + t.title} delay={0.15 + i * 0.12} className="relative pl-9 md:pt-9 md:pl-0">
+            <span
+              aria-hidden="true"
+              className={`absolute top-1 left-0 size-[1.15rem] rounded-full border-2 border-teal md:top-0 ${i === items.length - 1 ? "bg-teal" : "bg-background"}`}
+            />
+            <p className="font-display text-3xl text-teal-deep">{t.year}</p>
+            <p className="mt-2 font-semibold">{t.title}</p>
+            <p className="text-sm text-muted-foreground">{t.place}</p>
+            <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">{t.text}</p>
+          </Reveal>
+        ))}
+      </ol>
+    </div>
+  )
+}
 
 function Portrait() {
   const [failed, setFailed] = useState(false)
@@ -60,6 +100,11 @@ export default function About() {
             <a href={office.instagram} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-[0.95rem] font-medium text-teal-deep underline-offset-4 hover:underline">
               <Instagram className="size-4" /> Dicas jurídicas toda semana em {office.instagramHandle}
             </a>
+            {office.linkedin && (
+              <a href={office.linkedin} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-2 text-[0.95rem] font-medium text-teal-deep underline-offset-4 hover:underline">
+                <LinkedInIcon className="size-4" /> Perfil profissional no LinkedIn
+              </a>
+            )}
           </Reveal>
 
           <div className="mt-12 grid gap-px overflow-hidden rounded-md border bg-border sm:grid-cols-2">
@@ -76,6 +121,7 @@ export default function About() {
           </div>
         </div>
       </div>
+      <Timeline />
     </section>
   )
 }

@@ -1,0 +1,315 @@
+From e295524c4696d730da17bb7a08871227c16a138b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 03:30:50 -0300
+Subject: [PATCH] =?UTF-8?q?Trajet=C3=B3ria=20do=20LinkedIn,=20=C3=A1rea=20?=
+ =?UTF-8?q?restrita=20vis=C3=ADvel=20e=20ajustes=20no=20topo?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Sobre: formação (Candido Mendes), experiência de 30+ anos em
+  departamento pessoal, finanças e contratos, e link para o LinkedIn
+- Nova linha do tempo "Trajetória" (1986 a 2017) com animação
+- Diferencial "Experiência dentro de empresas" na grade de princípios
+- Área Contratos: texto menciona a experiência com contratos de
+  fornecedores e de locação
+- Topo: link "Área restrita" (vira "Painel" quando logada), também no
+  menu do celular; em telas médias mostra só o cadeado
+- Rodapé: botão "Área restrita" destacado e link do LinkedIn
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EkGayG76mgZR6fQ4j8MRsa
+---
+ README.md                             |  3 +-
+ client/src/components/site/About.jsx  | 52 +++++++++++++++++++++++++--
+ client/src/components/site/Footer.jsx |  9 ++++-
+ client/src/components/site/Header.jsx | 26 ++++++++++++--
+ client/src/components/site/Icons.jsx  |  8 +++++
+ client/src/lib/content.js             | 30 ++++++++++------
+ 6 files changed, 109 insertions(+), 19 deletions(-)
+
+diff --git a/README.md b/README.md
+index c825303..0e60d21 100644
+--- a/README.md
++++ b/README.md
+@@ -52,10 +52,9 @@ O usuário administrador é criado automaticamente na primeira inicialização.
+ 
+ ## 3. Personalizar antes de publicar
+ 
+-Os textos foram escritos a partir do Instagram @gleicebatistaadvogada (bio, destaques e legendas). Ficam em `client/src/lib/content.js`; o que ainda precisa de confirmação está marcado com `[PREENCHER]`:
++Os textos foram escritos a partir do Instagram @gleicebatistaadvogada (bio, destaques e legendas) e do LinkedIn (formação e trajetória). Ficam em `client/src/lib/content.js`; o que ainda precisa de confirmação está marcado com `[PREENCHER]`:
+ 
+ - número da OAB (obrigatório na publicidade, Provimento 205/2021), e-mail, endereço, horário de atendimento
+-- formação acadêmica
+ - foto: salve em `client/public/gleice.jpg` (retrato vertical, proporção 4:5). Sem a foto, aparece a logo.
+ 
+ Campos deixados vazios (`""`) não aparecem no site.
+diff --git a/client/src/components/site/About.jsx b/client/src/components/site/About.jsx
+index e5ae3d5..de3517f 100644
+--- a/client/src/components/site/About.jsx
++++ b/client/src/components/site/About.jsx
+@@ -1,10 +1,50 @@
+ import { useState } from "react"
+-import { BadgeCheck, Compass, MessagesSquare, MonitorSmartphone, UserRound } from "lucide-react"
++import { BadgeCheck, Building2, Compass, MonitorSmartphone, UserRound } from "lucide-react"
++import { motion } from "framer-motion"
+ import { Reveal } from "./Reveal"
+-import { InstagramIcon as Instagram } from "./Icons"
++import { InstagramIcon as Instagram, LinkedInIcon } from "./Icons"
+ import { about, office, principles } from "@/lib/content"
+ 
+-const icons = [UserRound, MessagesSquare, Compass, MonitorSmartphone]
++const icons = [UserRound, Building2, Compass, MonitorSmartphone]
++
++function Timeline() {
++  const items = about.timeline || []
++  if (!items.length) return null
++  return (
++    <div className="mx-auto mt-20 max-w-7xl px-5 md:mt-28 md:px-8">
++      <Reveal className="max-w-2xl">
++        <h3 className="text-3xl leading-tight md:text-4xl">Trajetória</h3>
++        <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
++          Mais de três décadas entre departamento pessoal, finanças e contratos, antes e durante a advocacia.
++        </p>
++      </Reveal>
++      <ol className="relative mt-12 grid gap-10 md:grid-cols-5 md:gap-6">
++        {/* linha que se desenha ao entrar na tela */}
++        <motion.span
++          aria-hidden="true"
++          initial={{ scaleX: 0 }}
++          whileInView={{ scaleX: 1 }}
++          viewport={{ once: true, margin: "0px 0px -15% 0px" }}
++          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
++          className="absolute top-[0.6rem] right-0 left-0 hidden h-px origin-left bg-teal/60 md:block"
++        />
++        <span aria-hidden="true" className="absolute top-2 bottom-2 left-[0.55rem] w-px bg-teal/40 md:hidden" />
++        {items.map((t, i) => (
++          <Reveal as="li" key={t.year + t.title} delay={0.15 + i * 0.12} className="relative pl-9 md:pt-9 md:pl-0">
++            <span
++              aria-hidden="true"
++              className={`absolute top-1 left-0 size-[1.15rem] rounded-full border-2 border-teal md:top-0 ${i === items.length - 1 ? "bg-teal" : "bg-background"}`}
++            />
++            <p className="font-display text-3xl text-teal-deep">{t.year}</p>
++            <p className="mt-2 font-semibold">{t.title}</p>
++            <p className="text-sm text-muted-foreground">{t.place}</p>
++            <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">{t.text}</p>
++          </Reveal>
++        ))}
++      </ol>
++    </div>
++  )
++}
+ 
+ function Portrait() {
+   const [failed, setFailed] = useState(false)
+@@ -60,6 +100,11 @@ export default function About() {
+             <a href={office.instagram} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-[0.95rem] font-medium text-teal-deep underline-offset-4 hover:underline">
+               <Instagram className="size-4" /> Dicas jurídicas toda semana em {office.instagramHandle}
+             </a>
++            {office.linkedin && (
++              <a href={office.linkedin} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-2 text-[0.95rem] font-medium text-teal-deep underline-offset-4 hover:underline">
++                <LinkedInIcon className="size-4" /> Perfil profissional no LinkedIn
++              </a>
++            )}
+           </Reveal>
+ 
+           <div className="mt-12 grid gap-px overflow-hidden rounded-md border bg-border sm:grid-cols-2">
+@@ -76,6 +121,7 @@ export default function About() {
+           </div>
+         </div>
+       </div>
++      <Timeline />
+     </section>
+   )
+ }
+diff --git a/client/src/components/site/Footer.jsx b/client/src/components/site/Footer.jsx
+index 394c06d..2e6632f 100644
+--- a/client/src/components/site/Footer.jsx
++++ b/client/src/components/site/Footer.jsx
+@@ -1,4 +1,5 @@
+ import { Link } from "react-router-dom"
++import { LockKeyhole } from "lucide-react"
+ import { Logo } from "./Icons"
+ import { office } from "@/lib/content"
+ 
+@@ -24,13 +25,19 @@ export default function Footer() {
+           <a href={office.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-paper">Instagram {office.instagramHandle}</a>
+           <a href={office.threads} target="_blank" rel="noopener noreferrer" className="hover:text-paper">Threads</a>
+           <a href={`https://wa.me/${office.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-paper">WhatsApp {office.phoneDisplay}</a>
++          {office.linkedin && <a href={office.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-paper">LinkedIn</a>}
+           {office.email && <a href={`mailto:${office.email}`} className="hover:text-paper">{office.email}</a>}
++          <Link
++            to="/admin"
++            className="mt-4 inline-flex items-center gap-2 self-start rounded-md border border-paper/25 px-4 py-2.5 font-medium text-paper transition-colors hover:border-teal hover:bg-paper/5"
++          >
++            <LockKeyhole className="size-4 text-teal" /> Área restrita
++          </Link>
+         </div>
+       </div>
+       <div className="border-t border-paper/10">
+         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs md:flex-row md:justify-between md:px-8">
+           <p>© {new Date().getFullYear()} {office.name} Advocacia. Conteúdo informativo, em conformidade com o Provimento 205/2021 do CFOAB.</p>
+-          <Link to="/admin" className="hover:text-paper">Área restrita</Link>
+         </div>
+       </div>
+     </footer>
+diff --git a/client/src/components/site/Header.jsx b/client/src/components/site/Header.jsx
+index 9df2766..4d6189e 100644
+--- a/client/src/components/site/Header.jsx
++++ b/client/src/components/site/Header.jsx
+@@ -1,9 +1,10 @@
+ import { useEffect, useState } from "react"
+ import { Link, useLocation } from "react-router-dom"
+ import { AnimatePresence, motion } from "framer-motion"
+-import { Menu, X } from "lucide-react"
++import { LockKeyhole, Menu, X } from "lucide-react"
+ import { Button } from "@/components/ui/button"
+ import { Logo } from "./Icons"
++import { useAuth } from "@/hooks/useAuth"
+ import { cn } from "@/lib/utils"
+ 
+ const links = [
+@@ -19,6 +20,8 @@ export default function Header() {
+   const isHome = pathname === "/"
+   const [scrolled, setScrolled] = useState(false)
+   const [open, setOpen] = useState(false)
++  const { user } = useAuth()
++  const adminLabel = user ? "Painel" : "Área restrita"
+ 
+   useEffect(() => {
+     const onScroll = () => setScrolled(window.scrollY > 24)
+@@ -41,10 +44,10 @@ export default function Header() {
+     >
+       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
+         <Link to="/" className="flex items-center gap-3" aria-label="Página inicial">
+-          <Logo light={!solid} className="h-9 md:h-12" />
++          <Logo light={!solid} className="h-9 md:h-11 xl:h-12" />
+         </Link>
+ 
+-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Principal">
++        <nav className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-7" aria-label="Principal">
+           {links.map((l) =>
+             l.route || !isHome ? (
+               <Link key={l.href} to={to(l)} className="text-sm font-medium opacity-85 transition-opacity hover:opacity-100">
+@@ -56,6 +59,18 @@ export default function Header() {
+               </a>
+             )
+           )}
++          <Link
++            to="/admin"
++            title={adminLabel}
++            className={cn(
++              "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm font-medium transition-colors xl:px-3",
++              solid ? "border-input hover:bg-accent" : "border-paper/35 hover:bg-paper/10"
++            )}
++          >
++            <LockKeyhole className="size-3.5" />
++            {/* em notebooks menores só o cadeado aparece, para o menu caber numa linha */}
++            <span className="sr-only xl:not-sr-only">{adminLabel}</span>
++          </Link>
+           <Button asChild variant={solid ? "default" : "light"}>
+             <a href={isHome ? "#contato" : "/#contato"}>Falar com a advogada</a>
+           </Button>
+@@ -95,6 +110,11 @@ export default function Header() {
+                   Falar com a advogada
+                 </a>
+               </Button>
++              <Button asChild size="lg" variant="outline" className="mt-2">
++                <Link to="/admin" onClick={() => setOpen(false)}>
++                  <LockKeyhole /> {adminLabel}
++                </Link>
++              </Button>
+             </div>
+           </motion.nav>
+         )}
+diff --git a/client/src/components/site/Icons.jsx b/client/src/components/site/Icons.jsx
+index 933075f..e15621b 100644
+--- a/client/src/components/site/Icons.jsx
++++ b/client/src/components/site/Icons.jsx
+@@ -35,3 +35,11 @@ export function InstagramIcon({ className = "size-5" }) {
+     </svg>
+   )
+ }
++
++export function LinkedInIcon({ className = "size-5" }) {
++  return (
++    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
++      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
++    </svg>
++  )
++}
+diff --git a/client/src/lib/content.js b/client/src/lib/content.js
+index 861f079..8aaa214 100644
+--- a/client/src/lib/content.js
++++ b/client/src/lib/content.js
+@@ -1,5 +1,5 @@
+ // Todo o texto institucional do site fica aqui, para facilitar ajustes.
+-// Fonte: perfil @gleicebatistaadvogada no Instagram (bio, destaques e legendas).
++// Fontes: perfil @gleicebatistaadvogada no Instagram (bio, destaques e legendas) e perfil do LinkedIn.
+ // Itens marcados com [PREENCHER] ainda precisam ser confirmados pela Dra. Gleice.
+ // Campos vazios ("") simplesmente não aparecem no site.
+ 
+@@ -12,11 +12,12 @@ export const office = {
+   whatsapp: import.meta.env.VITE_WHATSAPP || "5521981965280",
+   email: "", // [PREENCHER]
+   address: "", // [PREENCHER] se houver atendimento presencial em endereço fixo
+-  city: "Rio de Janeiro, RJ", // [PREENCHER] confirmar (deduzido do DDD 21)
++  city: "Rio de Janeiro, RJ",
+   hours: "Segunda a sexta, das 9h às 18h", // [PREENCHER] confirmar
+   instagram: "https://www.instagram.com/gleicebatistaadvogada/",
+   instagramHandle: "@gleicebatistaadvogada",
+   threads: "https://www.threads.com/@gleicebatistaadvogada",
++  linkedin: "https://www.linkedin.com/in/gleice-batista-75801067/",
+   photo: "/gleice.jpg", // coloque a foto em client/public/gleice.jpg
+ }
+ 
+@@ -85,7 +86,7 @@ export const areas = [
+     cta: "Quero que analisem meu contrato",
+     trigger: "Vou assinar um contrato ou o combinado não foi cumprido",
+     summary:
+-      "Ler um contrato antes de assinar custa muito menos do que resolver um problema depois. Analiso cláusulas, aponto riscos e atuo quando a outra parte não cumpre o que prometeu.",
++      "Por muitos anos analisei e controlei contratos de fornecedores e de locação dentro de empresas. Sei onde costumam estar as cláusulas que pesam no bolso. Ler um contrato antes de assinar custa muito menos do que resolver um problema depois.",
+     services: [
+       { title: "Análise de contratos", text: "Leitura técnica antes da assinatura: aluguel, compra e venda, prestação de serviço, financiamento." },
+       { title: "Elaboração e revisão", text: "Contratos escritos sob medida para proteger você e deixar claras as obrigações de cada parte." },
+@@ -107,21 +108,30 @@ export const steps = [
+ 
+ export const principles = [
+   { title: "Atendimento direto", text: "Você fala comigo, a advogada responsável pelo seu caso, do primeiro contato ao fim." },
+-  { title: "Sem juridiquês", text: "Explico seus direitos com clareza, para você decidir com segurança." },
++  { title: "Experiência dentro de empresas", text: "Mais de 30 anos em departamento pessoal, finanças e contratos antes da advocacia." },
+   { title: "Orientação antes do processo", text: "Nem todo atendimento vira processo. Indico o caminho mais simples que resolve." },
+   { title: "Atendimento online", text: "Reuniões por vídeo e envio de documentos pelo WhatsApp, de onde você estiver." },
+ ]
+ 
+ export const about = {
+   paragraphs: [
+-    "Sou Gleice Batista, advogada trabalhista, do consumidor e previdenciária. Também analiso contratos para que ninguém assine o que não entendeu.",
+-    "Tem dias que não são sobre leis. São sobre ouvir histórias e ver o quanto a falta de informação machuca: o trabalhador que pediu demissão sem saber o que perdia, a família que não sabia que podia pedir o BPC, a pessoa que pagou um empréstimo que nunca fez.",
+-    "Por isso eu não vendo só serviço. Eu ofereço direção. É também por isso que publico dicas jurídicas toda semana no Instagram: informação de qualidade protege antes mesmo de qualquer processo.",
++    "Sou Gleice Batista, advogada trabalhista, do consumidor e previdenciária, com escritório próprio no Rio de Janeiro desde 2017. Também analiso contratos para que ninguém assine o que não entendeu.",
++    "Antes da advocacia, passei mais de 30 anos dentro de empresas: no departamento pessoal da Bolsa de Valores do Rio de Janeiro e na área financeira do Itaú Unibanco e da BRQ, cuidando de contas a pagar e a receber, compras e contratos. Conheço por dentro como uma empresa calcula uma rescisão, registra um pagamento e redige um contrato. Hoje uso essa experiência a favor de quem precisa defender os seus direitos.",
++    "Tem dias que não são sobre leis. São sobre ouvir histórias e ver o quanto a falta de informação machuca. Por isso eu não vendo só serviço. Eu ofereço direção, com um atendimento transparente e atencioso do primeiro contato ao fim do caso.",
+   ],
+   credentials: [
+-    "Inscrita na OAB/RJ", // [PREENCHER] incluir número
+-    "Graduação em Direito pela [Instituição]", // [PREENCHER]
+-    "Pós-graduação em [Especialização]", // [PREENCHER] remover se não houver
++    "Bacharel em Direito pela Universidade Candido Mendes",
++    "Pós-graduação em Reengenharia de Empresa e Recursos Humanos pela Universidade Candido Mendes",
++    "Advogada com escritório próprio desde 2017",
++    // [PREENCHER] incluir o número da OAB/RJ quando confirmado
++  ],
++  // Trajetória profissional (LinkedIn), em ordem cronológica
++  timeline: [
++    { year: "1986", title: "Departamento Pessoal", place: "Bolsa de Valores do Rio de Janeiro", text: "Folha de pagamento, férias e rescisões vistas por dentro." },
++    { year: "1992", title: "Analista Financeira", place: "Itaú Unibanco", text: "Rotina financeira de uma grande instituição bancária." },
++    { year: "2001", title: "Analista Financeira", place: "BRQ", text: "17 anos em contas a pagar e a receber, compras e controle de contratos de fornecedores e de locação." },
++    { year: "2016", title: "Bacharel em Direito", place: "Universidade Candido Mendes", text: "A formação jurídica somada a décadas de experiência em empresas." },
++    { year: "2017", title: "Escritório próprio", place: "Rio de Janeiro", text: "Advocacia trabalhista, do consumidor e previdenciária, com atendimento direto." },
+   ],
+ }
+ 
+-- 
+2.43.0
+

@@ -52,10 +52,9 @@ O usuário administrador é criado automaticamente na primeira inicialização. 
 
 ## 3. Personalizar antes de publicar
 
-Os textos foram escritos a partir do Instagram @gleicebatistaadvogada (bio, destaques e legendas). Ficam em `client/src/lib/content.js`; o que ainda precisa de confirmação está marcado com `[PREENCHER]`:
+Os textos foram escritos a partir do Instagram @gleicebatistaadvogada (bio, destaques e legendas) e do LinkedIn (formação e trajetória). Ficam em `client/src/lib/content.js`; o que ainda precisa de confirmação está marcado com `[PREENCHER]`:
 
 - número da OAB (obrigatório na publicidade, Provimento 205/2021), e-mail, endereço, horário de atendimento
-- formação acadêmica
 - foto: salve em `client/public/gleice.jpg` (retrato vertical, proporção 4:5). Sem a foto, aparece a logo.
 
 Campos deixados vazios (`""`) não aparecem no site.

@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import { AnimatePresence, motion } from "framer-motion"
-import { Menu, X } from "lucide-react"
+import { LockKeyhole, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Logo } from "./Icons"
+import { useAuth } from "@/hooks/useAuth"
 import { cn } from "@/lib/utils"
 
 const links = [
@@ -19,6 +20,8 @@ export default function Header() {
   const isHome = pathname === "/"
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const { user } = useAuth()
+  const adminLabel = user ? "Painel" : "Área restrita"
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -41,10 +44,10 @@ export default function Header() {
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
         <Link to="/" className="flex items-center gap-3" aria-label="Página inicial">
-          <Logo light={!solid} className="h-9 md:h-12" />
+          <Logo light={!solid} className="h-9 md:h-11 xl:h-12" />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-7" aria-label="Principal">
           {links.map((l) =>
             l.route || !isHome ? (
               <Link key={l.href} to={to(l)} className="text-sm font-medium opacity-85 transition-opacity hover:opacity-100">
@@ -56,6 +59,18 @@ export default function Header() {
               </a>
             )
           )}
+          <Link
+            to="/admin"
+            title={adminLabel}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm font-medium transition-colors xl:px-3",
+              solid ? "border-input hover:bg-accent" : "border-paper/35 hover:bg-paper/10"
+            )}
+          >
+            <LockKeyhole className="size-3.5" />
+            {/* em notebooks menores só o cadeado aparece, para o menu caber numa linha */}
+            <span className="sr-only xl:not-sr-only">{adminLabel}</span>
+          </Link>
           <Button asChild variant={solid ? "default" : "light"}>
             <a href={isHome ? "#contato" : "/#contato"}>Falar com a advogada</a>
           </Button>
@@ -94,6 +109,11 @@ export default function Header() {
                 <a href={isHome ? "#contato" : "/#contato"} onClick={() => setOpen(false)}>
                   Falar com a advogada
                 </a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="mt-2">
+                <Link to="/admin" onClick={() => setOpen(false)}>
+                  <LockKeyhole /> {adminLabel}
+                </Link>
               </Button>
             </div>
           </motion.nav>
