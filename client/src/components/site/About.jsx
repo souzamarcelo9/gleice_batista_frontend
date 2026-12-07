@@ -1,11 +1,12 @@
 import { useState } from "react"
-import { BadgeCheck, Building2, Compass, MonitorSmartphone, UserRound } from "lucide-react"
+import { BadgeCheck, Building2, Compass, MessagesSquare, MonitorSmartphone, UserRound } from "lucide-react"
 import { motion } from "framer-motion"
 import { Reveal } from "./Reveal"
 import { InstagramIcon as Instagram, LinkedInIcon } from "./Icons"
 import { about, office, principles } from "@/lib/content"
 
-const icons = [UserRound, Building2, Compass, MonitorSmartphone]
+// Ícones disponíveis para os itens de `principles` (campo icon em content.js)
+const icons = { user: UserRound, building: Building2, compass: Compass, monitor: MonitorSmartphone, chat: MessagesSquare }
 
 function Timeline() {
   const items = about.timeline || []
@@ -109,7 +110,7 @@ export default function About() {
 
           <div className="mt-12 grid gap-px overflow-hidden rounded-md border bg-border sm:grid-cols-2">
             {principles.map((p, i) => {
-              const Icon = icons[i]
+              const Icon = icons[p.icon] || BadgeCheck
               return (
                 <Reveal key={p.title} delay={0.05 * i} className="bg-paper p-6">
                   <Icon className="size-5 text-teal-deep" />

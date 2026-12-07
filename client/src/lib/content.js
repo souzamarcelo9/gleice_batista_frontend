@@ -1,5 +1,5 @@
 // Todo o texto institucional do site fica aqui, para facilitar ajustes.
-// Fonte: perfil @gleicebatistaadvogada no Instagram (bio, destaques e legendas).
+// Fontes: perfil @gleicebatistaadvogada no Instagram (bio, destaques e legendas) e perfil do LinkedIn.
 // Itens marcados com [PREENCHER] ainda precisam ser confirmados pela Dra. Gleice.
 // Campos vazios ("") simplesmente não aparecem no site.
 
@@ -7,12 +7,12 @@ export const office = {
   name: "Gleice Batista",
   title: "Advocacia",
   tagline: "Advogada Trabalhista, do Consumidor e Previdenciária",
-  oab: "OAB/RJ 215.065", // [PREENCHER] ex.: "OAB/RJ 000.000" (exigido pelo Provimento 205/2021)
+  oab: "OAB/RJ 215.065", // exigido na publicidade (Provimento 205/2021)
   phoneDisplay: "(21) 98196-5280",
   whatsapp: import.meta.env.VITE_WHATSAPP || "5521981965280",
   email: "", // [PREENCHER]
   address: "", // [PREENCHER] se houver atendimento presencial em endereço fixo
-  city: "Rio de Janeiro, RJ", // [PREENCHER] confirmar (deduzido do DDD 21)
+  city: "Rio de Janeiro, RJ",
   hours: "Segunda a sexta, das 9h às 18h", // [PREENCHER] confirmar
   instagram: "https://www.instagram.com/gleicebatistaadvogada/",
   instagramHandle: "@gleicebatistaadvogada",
@@ -85,7 +85,7 @@ export const areas = [
     short: "Contratos",
     cta: "Quero que analisem meu contrato",
     trigger: "Vou assinar um contrato ou o combinado não foi cumprido",
-        summary:
+    summary:
       "Por muitos anos analisei e controlei contratos de fornecedores e de locação dentro de empresas. Sei onde costumam estar as cláusulas que pesam no bolso. Ler um contrato antes de assinar custa muito menos do que resolver um problema depois.",
     services: [
       { title: "Análise de contratos", text: "Leitura técnica antes da assinatura: aluguel, compra e venda, prestação de serviço, financiamento." },
@@ -106,12 +106,12 @@ export const steps = [
   { title: "Acompanho até o fim", text: "Cada movimentação importante do seu caso é explicada a você, em linguagem simples." },
 ]
 
+// Cada item escolhe seu ícone: user, building, compass, monitor, chat
 export const principles = [
-  { title: "Atendimento direto", text: "Você fala comigo, a advogada responsável pelo seu caso, do primeiro contato ao fim." },
-  { title: "Sem juridiquês", text: "Explico seus direitos com clareza, para você decidir com segurança." },
-  { title: "Orientação antes do processo", text: "Nem todo atendimento vira processo. Indico o caminho mais simples que resolve." },
-  { title: "Atendimento online", text: "Reuniões por vídeo e envio de documentos pelo WhatsApp, de onde você estiver." },
-  { title: "Experiência dentro de empresas", text: "Mais de 30 anos em departamento pessoal, finanças e contratos antes da advocacia." },
+  { icon: "user", title: "Atendimento direto", text: "Você fala comigo, a advogada responsável pelo seu caso, do primeiro contato ao fim." },
+  { icon: "building", title: "Experiência dentro de empresas", text: "Mais de 30 anos em departamento pessoal, finanças e contratos antes da advocacia." },
+  { icon: "compass", title: "Orientação antes do processo", text: "Nem todo atendimento vira processo. Indico o caminho mais simples que resolve." },
+  { icon: "monitor", title: "Atendimento online", text: "Reuniões por vídeo e envio de documentos pelo WhatsApp, de onde você estiver." },
 ]
 
 export const about = {
@@ -121,9 +121,9 @@ export const about = {
     "Tem dias que não são sobre leis. São sobre ouvir histórias e ver o quanto a falta de informação machuca. Por isso eu não vendo só serviço. Eu ofereço direção, com um atendimento transparente e atencioso do primeiro contato ao fim do caso.",
   ],
   credentials: [
-    "Inscrita na OAB/RJ 215.065", // [PREENCHER] incluir número
-    "Graduação em Direito pela Universidade Cândido Mendes", // [PREENCHER]
-    "Pós-graduação em Pós Graduação em Reengenharia de Empresa e Recursos Humanos", // [PREENCHER] remover se não houver
+    "Inscrita na OAB/RJ sob o nº 215.065",
+    "Bacharel em Direito pela Universidade Candido Mendes",
+    "Pós-graduação em Reengenharia de Empresa e Recursos Humanos pela Universidade Candido Mendes",
   ],
   timeline: [
     { year: "1986", title: "Departamento Pessoal", place: "Bolsa de Valores do Rio de Janeiro", text: "Folha de pagamento, férias e rescisões vistas por dentro." },
